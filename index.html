@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jiaxuan Deng | Educational Technology Researcher</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #202034;
+      --muted: #5f6170;
+      --wine: #8f2f35;
+      --wine-dark: #74272b;
+      --line: #e9e1d9;
+      --paper: #fffdfa;
+      --soft: #f7f2ed;
+      --cream: #fbf7f1;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: linear-gradient(180deg, #fffdfa 0%, #fbf8f4 100%);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      width: calc(100% - 48px);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 253, 250, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand span { color: var(--wine); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--wine); }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      height: 28px;
+      text-decoration: none;
+      width: 28px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) 440px;
+      gap: 72px;
+      align-items: center;
+      padding: 62px 0 36px;
+    }
+
+    .hero > * { min-width: 0; }
+
+    .eyebrow {
+      color: var(--wine);
+      font-size: 0.83rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.8rem, 8vw, 5.7rem);
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 0.98;
+      margin-bottom: 24px;
+      max-width: 100%;
+    }
+
+    .lead {
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.25rem, 2vw, 1.7rem);
+      line-height: 1.48;
+      margin-bottom: 24px;
+      max-width: 650px;
+    }
+
+    .lead em {
+      color: var(--wine);
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.9;
+      margin-bottom: 28px;
+      max-width: 660px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .button {
+      align-items: center;
+      border: 1px solid var(--wine);
+      border-radius: 4px;
+      display: inline-flex;
+      font-size: 0.92rem;
+      font-weight: 700;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 20px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .button.primary {
+      background: var(--wine);
+      color: #fff;
+    }
+
+    .button.primary:hover { background: var(--wine-dark); }
+
+    .button.secondary {
+      background: #fff;
+      color: var(--wine);
+    }
+
+    .button.secondary:hover {
+      background: var(--wine);
+      color: #fff;
+    }
+
+    .meta-line {
+      align-items: center;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      gap: 16px;
+    }
+
+    .meta-line span {
+      align-items: center;
+      display: inline-flex;
+      gap: 8px;
+    }
+
+    .divider { color: #aaa; }
+
+    .portrait {
+      align-items: end;
+      aspect-ratio: 1 / 1;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(229, 214, 199, 0.84) 0 48%, transparent 49%),
+        linear-gradient(180deg, transparent 0 18%, #f1e8de 18% 100%);
+      border-radius: 50% 50% 0 0;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .portrait::before,
+    .portrait::after {
+      background: linear-gradient(180deg, rgba(143,47,53,0.05), rgba(143,47,53,0.16));
+      content: "";
+      height: 58%;
+      position: absolute;
+      top: 27%;
+      width: 38px;
+      z-index: 0;
+    }
+
+    .portrait::before {
+      border-radius: 80% 10% 80% 10%;
+      left: 6%;
+      transform: rotate(-20deg);
+    }
+
+    .portrait::after {
+      border-radius: 10% 80% 10% 80%;
+      right: 6%;
+      transform: rotate(20deg);
+    }
+
+    .portrait img {
+      display: block;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 10%;
+      position: relative;
+      width: 78%;
+      z-index: 1;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 18px 50px rgba(65, 45, 28, 0.06);
+    }
+
+    .section {
+      margin-top: 18px;
+      padding: 24px 22px;
+    }
+
+    .section-title {
+      align-items: center;
+      color: var(--wine);
+      display: flex;
+      font-size: 1.05rem;
+      font-weight: 800;
+      gap: 12px;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .section-title svg { flex: 0 0 auto; }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .focus-item {
+      border-right: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+      grid-template-columns: 38px 1fr;
+      padding: 0 22px 0 0;
+    }
+
+    .focus-item + .focus-item { padding-left: 22px; }
+    .focus-item:last-child { border-right: 0; padding-right: 0; }
+
+    .focus-item > div:last-child { min-width: 0; }
+
+    .focus-icon {
+      color: var(--wine);
+      padding-top: 3px;
+    }
+
+    .focus-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .focus-copy {
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.65;
+    }
+
+    .main-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 2fr 1fr;
+      margin-top: 18px;
+    }
+
+    .timeline {
+      border-left: 1px solid #d7c9bd;
+      margin-left: 12px;
+      padding-left: 26px;
+    }
+
+    .entry {
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry::before {
+      background: var(--wine);
+      border: 3px solid var(--paper);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px var(--wine);
+      content: "";
+      height: 10px;
+      left: -32px;
+      position: absolute;
+      top: 6px;
+      width: 10px;
+    }
+
+    .entry-head {
+      align-items: baseline;
+      display: flex;
+      gap: 14px;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .entry-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .entry-meta {
+      color: var(--muted);
+      flex: 0 0 auto;
+      font-size: 0.86rem;
+    }
+
+    .entry-detail {
+      color: var(--ink);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-style: italic;
+    }
+
+    ul.clean {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul.clean li {
+      color: var(--ink);
+      font-size: 0.9rem;
+      line-height: 1.72;
+      margin: 6px 0;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    ul.clean li::before {
+      color: var(--wine);
+      content: "•";
+      left: 0;
+      position: absolute;
+      top: 0;
+    }
+
+    .pub-grid {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: 1.1fr 0.95fr 300px;
+    }
+
+    .pub-col + .pub-col { border-left: 1px dashed var(--line); padding-left: 22px; }
+
+    .pub-group { margin-bottom: 18px; }
+    .pub-group:last-child { margin-bottom: 0; }
+
+    .subhead {
+      color: var(--wine);
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .pub-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .pub-list li {
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin-bottom: 12px;
+      padding-left: 15px;
+      position: relative;
+    }
+
+    .pub-list li::before {
+      color: var(--ink);
+      content: "•";
+      left: 0;
+      position: absolute;
+      top: 0;
+    }
+
+    .pub-list a {
+      color: #435f8f;
+      text-underline-offset: 3px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      background: #f1eee9;
+      border-radius: 4px;
+      color: var(--muted);
+      display: inline-flex;
+      font-size: 0.76rem;
+      padding: 3px 10px;
+    }
+
+    .highlight-box {
+      background: var(--soft);
+      border-radius: 8px;
+      padding: 24px 22px;
+    }
+
+    .highlight-box .subhead {
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .check-list li {
+      align-items: flex-start;
+      color: var(--muted);
+      display: flex;
+      font-size: 0.9rem;
+      gap: 12px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .check-list svg {
+      color: var(--wine);
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+
+    .bottom-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1.05fr 0.85fr 0.9fr;
+      margin-top: 18px;
+    }
+
+    .compact p,
+    .compact li {
+      font-size: 0.88rem;
+    }
+
+    .role {
+      color: var(--wine);
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+
+    .split-lines {
+      display: grid;
+      gap: 4px 12px;
+      grid-template-columns: auto 1fr;
+      font-size: 0.88rem;
+    }
+
+    .split-lines b {
+      color: var(--wine);
+      grid-column: 1 / -1;
+      margin-top: 4px;
+    }
+
+    .quote {
+      align-items: center;
+      background: var(--soft);
+      display: grid;
+      grid-template-columns: 42px 1fr 220px;
+      margin: 14px 0 12px;
+      min-height: 72px;
+      padding: 14px 28px;
+    }
+
+    .quote-mark {
+      color: var(--wine);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 3.2rem;
+      line-height: 1;
+    }
+
+    .quote p {
+      color: var(--ink);
+      font-size: 0.98rem;
+      font-style: italic;
+    }
+
+    .line-art {
+      color: var(--wine);
+      justify-self: end;
+      opacity: 0.74;
+    }
+
+    footer {
+      align-items: center;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      gap: 18px;
+      justify-content: space-between;
+      padding: 14px 0 28px;
+    }
+
+    footer a {
+      text-decoration: none;
+    }
+
+    @media (max-width: 980px) {
+      .page { max-width: 720px; width: calc(100% - 32px); }
+      .nav-inner { height: auto; padding: 16px 0; }
+      .nav-links { display: none; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 36px;
+      }
+      .portrait {
+        justify-self: center;
+        max-width: 420px;
+        width: 100%;
+      }
+      .focus-grid,
+      .main-grid,
+      .pub-grid,
+      .bottom-grid,
+      .quote {
+        grid-template-columns: 1fr;
+      }
+      .focus-item,
+      .focus-item + .focus-item,
+      .focus-item:last-child,
+      .pub-col + .pub-col {
+        border-left: 0;
+        border-right: 0;
+        border-top: 1px solid var(--line);
+        padding: 18px 0 0;
+      }
+      .focus-item:first-child { border-top: 0; padding-top: 0; }
+      .line-art { display: none; }
+      .entry-head { display: block; }
+      .entry-meta { margin-top: 3px; }
+      h1 { font-size: clamp(3rem, 12vw, 4.15rem); }
+    }
+
+    @media (max-width: 560px) {
+      .page { max-width: 358px; }
+      .brand { font-size: 1.38rem; }
+      .nav-icons { gap: 8px; }
+      .actions { gap: 10px; }
+      .button { width: 100%; justify-content: center; }
+      .section { padding: 20px 16px; }
+      .hero { padding-top: 28px; }
+      h1 { font-size: clamp(2.85rem, 13vw, 3.35rem); }
+      .lead { font-size: 1.28rem; }
+      .meta-line { display: grid; gap: 8px; }
+      .divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="page nav-inner">
+      <a class="brand" href="#about">Jiaxuan <span>Deng</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#research">Research</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#awards">Awards</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-icons" aria-label="Profile links">
+        <a class="icon-link" href="https://github.com/clairedeng0411" target="_blank" rel="noreferrer" title="GitHub">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.486 2 12.021c0 4.427 2.865 8.184 6.839 9.508.5.092.682-.217.682-.483 0-.238-.008-.869-.013-1.705-2.782.605-3.369-1.344-3.369-1.344-.454-1.159-1.11-1.467-1.11-1.467-.908-.621.069-.608.069-.608 1.003.07 1.531 1.033 1.531 1.033.892 1.531 2.341 1.089 2.91.833.092-.648.35-1.089.636-1.339-2.22-.253-4.555-1.114-4.555-4.953 0-1.094.39-1.989 1.029-2.69-.103-.253-.446-1.273.098-2.652 0 0 .84-.27 2.75 1.027A9.56 9.56 0 0 1 12 6.846a9.6 9.6 0 0 1 2.504.337c1.909-1.297 2.747-1.027 2.747-1.027.546 1.38.202 2.399.1 2.652.64.701 1.028 1.596 1.028 2.69 0 3.85-2.339 4.697-4.566 4.945.359.309.678.921.678 1.856 0 1.339-.012 2.421-.012 2.749 0 .268.18.58.688.482A10.023 10.023 0 0 0 22 12.021C22 6.486 17.522 2 12 2z"/></svg>
+        </a>
+        <a class="icon-link" href="https://www.linkedin.com/in/jiaxuan-deng-0b908b406/" target="_blank" rel="noreferrer" title="LinkedIn">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.33 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.11 20.45H3.55V9h3.56v11.45z"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section class="hero" id="about">
+      <div>
+        <p class="eyebrow">English Educator · Educational Technology Researcher</p>
+        <h1>Jiaxuan Deng</h1>
+        <p class="lead">Advancing digital learning and language education through <em>research</em> and classroom <em>practice</em>.</p>
+        <p class="intro">My work sits at the intersection of AI, multimodal learning, and learning analytics. I aim to design, investigate, and implement technology-enhanced learning experiences that empower both learners and teachers.</p>
+        <div class="actions">
+          <a class="button primary" href="assets/claire_resume.pdf" target="_blank" rel="noreferrer">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+            Curriculum Vitae (PDF)
+          </a>
+          <a class="button secondary" href="#research">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg>
+            Publications
+          </a>
+          <a class="button secondary" href="#contact">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            Contact Me
+          </a>
+        </div>
+        <div class="meta-line">
+          <span><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>clairedeng0411@outlook.com</span>
+          <span class="divider">|</span>
+          <span><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Shenzhen, China · Irvine, California</span>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="assets/pic.png" alt="Jiaxuan Deng" />
+      </div>
+    </section>
+
+    <section class="panel section">
+      <h2 class="section-title">Research Focus</h2>
+      <div class="focus-grid">
+        <div class="focus-item">
+          <div class="focus-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v14a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M9 6H7a3 3 0 0 0 0 6H5a3 3 0 0 0 0 6h4M15 6h2a3 3 0 0 1 0 6h2a3 3 0 0 1 0 6h-4"/></svg></div>
+          <div>
+            <div class="focus-title">AI &amp; Technology in Language Learning</div>
+            <p class="focus-copy">Explore the integration of AI tools and chatbots in EFL learning to enhance learner performance.</p>
+          </div>
+        </div>
+        <div class="focus-item">
+          <div class="focus-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="2"/><rect x="9" y="9" width="12" height="12" rx="2"/></svg></div>
+          <div>
+            <div class="focus-title">Multimodal Learning &amp; Input Processing</div>
+            <p class="focus-copy">Investigate how multimodal input supports language comprehension and vocabulary acquisition.</p>
+          </div>
+        </div>
+        <div class="focus-item">
+          <div class="focus-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20V8"/></svg></div>
+          <div>
+            <div class="focus-title">Learning Analytics &amp; Data-Driven Insights</div>
+            <p class="focus-copy">Use analytics and eye-tracking data to understand learning processes and inform instruction.</p>
+          </div>
+        </div>
+        <div class="focus-item">
+          <div class="focus-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div>
+            <div class="focus-title">Pedagogy &amp; Classroom Implementation</div>
+            <p class="focus-copy">Translate research findings into classroom practices that empower learners and teachers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <section class="panel section" id="education">
+        <h2 class="section-title">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 10-10-5-10 5 10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+          Education
+        </h2>
+        <div class="timeline">
+          <div class="entry">
+            <div class="entry-head">
+              <div class="entry-title">South China Normal University (SCNU) · Project 211 · Double First-Class</div>
+              <div class="entry-meta">Guangzhou, China</div>
+            </div>
+            <p class="entry-detail">M.A. in Curriculum and Teaching Theory · GPA: 3.8/4.0 (Top 10%) <span class="entry-meta">Sep 2021 - Jun 2023</span></p>
+            <p class="entry-detail">B.A. in English · GPA: 3.7/4.0 (Top 30%) <span class="entry-meta">Sep 2016 - Jun 2021</span></p>
+            <p class="note">Advisor: Prof. Liu Xiaobin (leading scholar in Educational Technology in China)</p>
+          </div>
+          <div class="entry">
+            <div class="entry-head">
+              <div class="entry-title">University of Taipei</div>
+              <div class="entry-meta">Taipei, Taiwan</div>
+            </div>
+            <p class="entry-detail">Exchange Program (English Instruction) · GPA: 3.9/4.0 (Top 10%) <span class="entry-meta">Sep 2017 - Feb 2018</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel section compact" id="research">
+        <h2 class="section-title">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 20a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9.5V3"/><path d="M7.5 15h9"/></svg>
+          Research Experience
+        </h2>
+        <p class="role">Research Assistant</p>
+        <p class="entry-title">Prof. Liu Xiaobin's Research Group | SCNU</p>
+        <p class="entry-meta">Mar 2021 - May 2023</p>
+        <ul class="clean">
+          <li>Assisted with data collection for a psycholinguistic study on multimodal input and EFL vocabulary learning, including support for eye-tracking data collection.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel section">
+      <h2 class="section-title">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg>
+        Selected Publications
+      </h2>
+      <div class="pub-grid">
+        <div class="pub-col">
+          <div class="pub-group">
+            <div class="subhead">Journal Articles</div>
+            <ul class="pub-list">
+              <li>
+                Ye, Y., <strong>Deng, J.</strong>, Liang, Q., &amp; Liu, X. (2022). Using a smartphone-based chatbot in EFL learners' oral tasks. <em>International Journal of Mobile and Blended Learning</em>, 14(1), 1-17. <a href="https://doi.org/10.4018/IJMBL.299405" target="_blank" rel="noreferrer">https://doi.org/10.4018/IJMBL.299405</a>
+                <div class="badges"><span class="badge">2nd Author</span><span class="badge">Cited in Meta-analyses</span></div>
+              </li>
+              <li>
+                Liu, X., Xie, Q., <strong>Deng, J.</strong>, &amp; He, A. (2021). 看能力培养新亮点: 从高中英语新教材语篇中的多模态类词切入 [New insights into cultivating the viewing competence: A multimodal perspective on the new high school English textbooks]. <em>English Learning</em>, (2), 52-58.
+                <div class="badges"><span class="badge">3rd Author</span><span class="badge">Reprinted by Renmin University</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="pub-col">
+          <div class="pub-group">
+            <div class="subhead">Conference Proceedings (EI Compendex Indexed)</div>
+            <ul class="pub-list">
+              <li>
+                Ye, Y., <strong>Deng, J.</strong>, &amp; Liu, X. (2021). The effect of oral practice via chatbot on students' oral English accuracy. <em>Proceedings of the Sixth International Symposium on Emerging Technologies for Education</em>, 344-354. <a href="https://doi.org/10.1007/978-3-030-92836-0_30" target="_blank" rel="noreferrer">https://doi.org/10.1007/978-3-030-92836-0_30</a>
+                <div class="badges"><span class="badge">2nd Author</span><span class="badge">EI-indexed</span></div>
+              </li>
+            </ul>
+          </div>
+          <div class="pub-group">
+            <div class="subhead">Master's Thesis</div>
+            <ul class="pub-list">
+              <li>
+                <strong>Deng, J.</strong> (2023). <em>The effect of prewriting tasks via digital storytelling on undergraduate students' lexical richness in writing</em> [Master's thesis, South China Normal University].
+                <div class="badges"><span class="badge">1st Author</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <aside class="highlight-box">
+          <div class="subhead">Research Highlights</div>
+          <ul class="check-list">
+            <li><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Published in SSCI-indexed journal (IJMBL)</li>
+            <li><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Conference paper indexed by EI Compendex</li>
+            <li><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Research areas align with CALL, multimodality, and learning analytics</li>
+            <li><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Strong foundation for EdTech PhD research</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <div class="bottom-grid">
+      <section class="panel section compact" id="teaching">
+        <h2 class="section-title">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3z"/><path d="M8 20h8M12 16v4"/></svg>
+          Teaching Experience
+        </h2>
+        <p class="entry-title">Futian Foreign Languages Middle School <span class="entry-meta">| Shenzhen, China</span></p>
+        <p class="entry-meta">Jul 2023 - Present</p>
+        <p class="role">English Teacher &amp; Digital Learning Practitioner</p>
+        <ul class="clean">
+          <li>Engaged in English teaching and curriculum design, integrating digital tools to enhance student learning and engagement.</li>
+        </ul>
+      </section>
+
+      <section class="panel section compact" id="awards">
+        <h2 class="section-title">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M5 5H3v2a4 4 0 0 0 4 4M19 5h2v2a4 4 0 0 1-4 4"/></svg>
+          Honors &amp; Awards
+        </h2>
+        <ul class="clean">
+          <li>First-Class Graduate Scholarship, SCNU (2021, 2022).</li>
+          <li>Best Academic Paper Award, South China Normal University, 2022.</li>
+          <li>1st Prize, Guangdong Foreign Language Educational Technology Teaching Case Competition (2020).</li>
+        </ul>
+      </section>
+
+      <section class="panel section compact" id="skills">
+        <h2 class="section-title">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+          Skills &amp; Languages
+        </h2>
+        <div class="split-lines">
+          <b>Languages</b>
+          <span>Chinese (Native)</span><span>English (IELTS 7)</span>
+          <span>Japanese (Basic)</span><span>Spanish (Basic)</span>
+          <b>Technical Skills</b>
+          <span>Educational AI Tools</span><span>Curriculum Design</span>
+          <span>Eye-tracking Data</span><span>Data Analysis</span>
+          <span>Multimodal Materials Design</span><span></span>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel quote" id="contact">
+      <div class="quote-mark">“</div>
+      <p>I am passionate about using technology and research to create meaningful learning experiences and to empower both learners and educators in the digital age.</p>
+      <svg class="line-art" width="200" height="58" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 220 64" aria-hidden="true"><path d="M9 45c24-18 46-18 69 0 20 15 40 15 62 0 25-17 43-15 70 2"/><path d="M33 41c7-18 22-27 45-27 19 0 34 8 44 23"/><path d="M137 50 181 8l19 7-45 42-25 5 7-12Z"/><path d="M177 12 196 19"/></svg>
+    </section>
+
+    <footer>
+      <span>© 2026 Jiaxuan Deng. All rights reserved.</span>
+      <a href="mailto:clairedeng0411@outlook.com">clairedeng0411@outlook.com</a>
+      <span>Shenzhen, China · Irvine, California</span>
+      <a href="#about">↑ Back to Top</a>
+    </footer>
+  </main>
+</body>
+</html>
